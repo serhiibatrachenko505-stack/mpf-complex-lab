@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:lang="${#locale.language}">
+<head th:replace="~{fragments/header :: head(${book.title})}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<p><a th:href="@{/books}" th:text="#{label.back}">← До каталогу</a></p>
+
+<h1 th:text="${book.title}">Кобзар</h1>
+<p class="meta">
+    <span th:text="${book.author}">Тарас Шевченко</span>,
+    <span th:text="${book.pubYear}">1840</span>
+</p>
+
+<p class="msg"   th:if="${message}" th:text="#{__${message}__}">Відгук додано</p>
+<p class="error" th:if="${error}"   th:text="#{__${error}__(${deleteWindowHours})}">Не можна видалити</p>
+
+<h2 th:text="#{title.comments}">Відгуки</h2>
+
+<p class="empty" th:if="${#lists.isEmpty(comments)}" th:text="#{label.noComments}">Ще немає відгуків</p>
+
+<ul class="comments" th:unless="${#lists.isEmpty(comments)}">
+    <li th:each="c : ${comments}">
+        <a th:if="${c.userId}" th:href="@{/users/{id}/comments(id=${c.userId})}"><b th:text="${c.author}">Олена</b></a>
+        <b th:unless="${c.userId}" th:text="${c.author}">Гість</b><b>:</b>
+        <span th:text="${c.text}">Класика</span>
+        <small th:text="${@dates.format(c.createdAt)}">20.11.2026 10:00</small>
+        <form sec:authorize="hasRole('ADMIN')" th:action="@{/comments/delete}" method="post" class="inline">
+            <input type="hidden" name="bookId" th:value="${book.id}">
+            <input type="hidden" name="commentId" th:value="${c.id}">
+            <input type="hidden" name="createdAt" th:value="${c.createdAt}">
+            <button type="submit" th:text="#{button.delete}">Видалити</button>
+        </form>
+    </li>
+</ul>
+
+<h3 th:text="#{title.addComment}">Додати відгук</h3>
+
+<form th:action="@{/comments}" th:object="${commentForm}" method="post" class="form">
+    <input type="hidden" name="bookId" th:value="${book.id}">
+
+    <p class="meta">
+        <span th:text="#{label.commentingAs}">Ви коментуєте як</span>
+        <b sec:authentication="name">Олена</b>
+    </p>
+
+    <label>
+        <span th:text="#{label.comment}">Відгук</span>
+        <textarea th:field="*{text}" th:errorclass="invalid" rows="3" maxlength="1000"></textarea>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('text')}" th:errors="*{text}">Обов’язкове поле</span>
+
+    <button type="submit" th:text="#{button.add}">Додати</button>
+</form>
+
+<footer th:replace="~{fragments/header :: footer}"></footer>
+</body>
+</html>

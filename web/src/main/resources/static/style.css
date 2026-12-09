@@ -1,0 +1,28 @@
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; color: #222; }
+a { color: #1a5fb4; }
+.row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .6rem 0; }
+.spacer { flex: 1; }
+.site-header { border-bottom: 1px solid #ddd; margin-bottom: 1rem; }
+.site-header a.active { font-weight: 700; text-decoration: none; color: #222; }
+.site-footer { border-top: 1px solid #ddd; margin-top: 2rem; padding-top: .5rem; color: #777; }
+input, select, textarea, button { padding: .4rem; font: inherit; }
+input[name="q"] { flex: 1; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #eee; }
+.form { display: grid; gap: .4rem; max-width: 520px; }
+.form label { display: grid; gap: .2rem; }
+.invalid { border: 1px solid #b00020; }
+.error { color: #b00020; }
+.msg { color: #1b7a2e; font-weight: 600; }
+.empty, .meta { color: #666; }
+.comments li { margin: .4rem 0; }
+form.inline { display: inline; }
+.user-comments li { border-bottom: 1px solid #eee; padding: .3rem 0; list-style: none; }
+.user-comments p { margin: .2rem 0; }
+small { color: #777; }
+a.button { display: inline-block; padding: .4rem .8rem; border: 1px solid #1a5fb4; border-radius: 4px; text-decoration: none; }
+.user { color: #555; }
+.badge { display: inline-block; font-size: .75rem; padding: .05rem .4rem; border-radius: 3px; background: #b00020; color: #fff; }
+.user-badge { background: #1a5fb4; }
+button.danger { color: #b00020; }
+.auth-box { max-width: 420px; }

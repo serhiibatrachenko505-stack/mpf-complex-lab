@@ -1,0 +1,109 @@
+# ---------- стандартні параметри Spring Boot ----------
+spring:
+  application:
+    name: library-app
+  main:
+    banner-mode: console
+
+  # ===== База даних: PostgreSQL (Комплексна лабораторна робота — розгортання на Render) =====
+  # значення беруться зі змінних середовища, після ':' — дефолт для локального PostgreSQL
+  # (docker compose up -d з кореня проєкту). Драйвер і діалект Spring Boot визначає за URL.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/mpf_labs}
+    username: ${SPRING_DATASOURCE_USERNAME:mpf_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:mpf_pass}
+    hikari:
+      maximum-pool-size: 5        # безкоштовний PostgreSQL на Render має обмежену кількість з'єднань
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Hibernate лише звіряє схему із сутностями, змінює її тільки Flyway
+    show-sql: ${JPA_SHOW_SQL:false}   # у продакшні SQL у лог не пишемо (локально можна JPA_SHOW_SQL=true)
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  h2:
+    console:
+      enabled: false              # у продакшні вимкнено, вмикається лише профілем h2
+
+  # файли локалізації: messages.properties (uk), messages_en.properties (en)
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false   # невідома мова -> messages.properties (українська)
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false          # шаблони перечитуються без перезапуску (зручно під час розробки)
+
+  # ===== FreeMarker (ЛР7): лише для листів, сторінки лишаються на Thymeleaf =====
+  freemarker:
+    enabled: false
+    charset: UTF-8
+
+server:
+  port: ${PORT:8080}                    # Render передає порт у змінній PORT
+  forward-headers-strategy: native      # Render приймає HTTPS і проксіює запити в контейнер
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+logging:
+  level:
+    root: INFO
+    sumdu.edu.ua: INFO
+    # ЛР10: час виконання всіх методів сервісного шару (ServiceTimingAspect)
+    sumdu.edu.ua.web.aop.ServiceTimingAspect: ${SERVICE_TIMING_LOG:INFO}
+    org.hibernate.SQL: WARN
+
+# ---------- власні параметри застосунку (LibraryProperties) ----------
+library:
+  title: "Каталог книг"
+  version: "1.0"
+  books:
+    default-page-size: 10
+  comments:
+    delete-window-hours: 24
+
+# ---------- пошта та адреса застосунку ----------
+app:
+  # адреса застосунку для посилань у листах (на Render — https://<назва>.onrender.com)
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  mail:
+    admin: ${APP_MAIL_ADMIN:serhiibatrachenko505@gmail.com}
+
+# ---------- листи через Resend HTTP API (Render блокує SMTP-порти 465/587) ----------
+mail:
+  resend:
+    api-key: ${RESEND_API_KEY:}     # ключ лише у змінній середовища, у репозиторії його немає
+    from: ${MAIL_FROM:Book App <onboarding@resend.dev>}
+
+# ---------- Spring Boot Actuator ----------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never           # публічно лише {"status":"UP"}, без деталей підсистем
+  info:
+    env:
+      enabled: true                 # /actuator/info показує властивості info.*
+
+info:
+  app:
+    name: "Каталог книг"
+    lab: "Комплексна лабораторна робота: розгортання на Render"
+    description: "Багатомодульний Spring Boot-застосунок (core / persistence / web)"
+    version: "1.0"

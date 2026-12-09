@@ -1,0 +1,8 @@
+# Тести: якщо змінна SPRING_DATASOURCE_URL не задана (локальний запуск mvn test),
+# використовується H2 у пам'яті. У GitHub Actions змінні середовища вказують на
+# тестовий контейнер PostgreSQL і мають вищий пріоритет за цей файл.
+spring:
+  datasource:
+    url: jdbc:h2:mem:mpf_test;DB_CLOSE_DELAY=-1
+    username: sa
+    password:

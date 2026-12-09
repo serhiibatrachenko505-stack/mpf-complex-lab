@@ -1,0 +1,18 @@
+# Профіль h2: швидкий локальний запуск без PostgreSQL (як у ЛР8–10).
+# Запуск: mvn -pl web spring-boot:run -Dspring-boot.run.profiles=h2
+# або в IntelliJ: Active profiles = h2
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/library-pg;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    show-sql: true
+  h2:
+    console:
+      enabled: true             # http://localhost:8080/h2-console (лише ADMIN)
+      path: /h2-console
+
+logging:
+  level:
+    sumdu.edu.ua.web.aop.ServiceTimingAspect: DEBUG
