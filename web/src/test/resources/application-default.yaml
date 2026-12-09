@@ -6,3 +6,8 @@ spring:
     url: jdbc:h2:mem:mpf_test;DB_CLOSE_DELAY=-1
     username: sa
     password:
+
+# у продакшні таймінги сервісів пишуться лише на INFO, а CommentDeleteFlowIT перевіряє DEBUG-рядок "[timing] ..."
+logging:
+  level:
+    sumdu.edu.ua.web.aop.ServiceTimingAspect: DEBUG
