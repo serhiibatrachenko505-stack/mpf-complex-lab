@@ -38,12 +38,14 @@ public class MailService {
     private final String apiKey;
     private final String from;
     private final String adminEmail;
+    private final String baseUrl;
 
     public MailService(EmailTemplateProcessor templateProcessor,
                        RestTemplateBuilder restTemplateBuilder,
                        @Value("${mail.resend.api-key:}") String apiKey,
                        @Value("${mail.resend.from}") String from,
-                       @Value("${app.mail.admin}") String adminEmail) {
+                       @Value("${app.mail.admin}") String adminEmail,
+                       @Value("${app.base-url:http://localhost:8080}") String baseUrl) {
         this.templateProcessor = templateProcessor;
         this.restTemplate = restTemplateBuilder
                 .setConnectTimeout(Duration.ofSeconds(5))
@@ -52,6 +54,7 @@ public class MailService {
         this.apiKey = apiKey;
         this.from = from;
         this.adminEmail = adminEmail;
+        this.baseUrl = baseUrl;
     }
 
     /** ЛР7: лист адміністратору про нову книгу. */
@@ -62,6 +65,7 @@ public class MailService {
         model.put("author", book.getAuthor());
         model.put("year", book.getPubYear());
         model.put("added", new Date());
+        model.put("baseUrl", baseUrl);   // посилання "Переглянути книгу" веде на адресу застосунку (Render)
 
         String html = templateProcessor.process("new_book.ftl", model);
         sendHtml(adminEmail, "Нова книга в каталозі", html);

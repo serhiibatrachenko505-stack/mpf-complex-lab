@@ -5,7 +5,7 @@
 <div style="background:#f9fbfd; border:1px solid #d6e4f0; border-left:5px solid #3498db; border-radius:6px; padding:15px 20px; margin-bottom:20px;">
     <p style="margin:6px 0;">Назва: <b>${title}</b></p>
     <p style="margin:6px 0;">Автор: <b>${author}</b></p>
-    <p style="margin:6px 0;">Рік видання: <b>${year!"—"}</b></p>
+    <p style="margin:6px 0;">Рік видання: <b>${(year?c)!"—"}</b></p>
 </div>
 
 <#if year??>
@@ -19,7 +19,7 @@
 
 <#if id??>
     <p style="margin:25px 0;">
-        <a href="http://localhost:8080/books/${id?c}"
+        <a href="${baseUrl}/books/${id?c}"
            style="background:#4CAF50; color:#ffffff; padding:10px 15px; text-decoration:none; border-radius:5px;">
             Переглянути книгу
         </a>
